@@ -42,3 +42,10 @@ next-env.d.ts
 
 # Private inventory, account data and one-time setup link
 /.local/
+*.sqlite
+*.sqlite-*
+*.db
+admin-key.txt
+create-admin.html
+*.pfx
+*.p12

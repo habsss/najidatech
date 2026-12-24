@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
 import Product from "../product";
-import type { Item } from "../store";
+import type { StoreProduct } from "../storefront";
 const amount=(price:string)=>Number(price.slice(3));
 
-export default function Catalogue({products}:{products:Item[]}){
+export default function Catalogue({products}:{products:StoreProduct[]}){
   const categories=["All",...new Set(products.map(p=>p.category))];
   const [search,setSearch]=useState("");
   const [filter,setFilter]=useState("All");

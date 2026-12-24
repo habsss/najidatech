@@ -1,8 +1,8 @@
 import Image from "next/image";
-import type { Item } from "./store";
+import type { StoreProduct } from "./storefront";
 import { chat } from "./data";
 
-export default function Product({product,eager=false}:{eager?:boolean;product:Item}) {
+export default function Product({product,eager=false}:{eager?:boolean;product:StoreProduct}) {
   const {name,category,image,desc,price}=product;
   return <article className="panel product">
     <div className="photo">
@@ -14,7 +14,7 @@ export default function Product({product,eager=false}:{eager?:boolean;product:It
       <h3 className="font-semibold leading-tight">{name}</h3>
       <details><summary>View details</summary><p className="pt-2">{desc}</p></details>
       <strong className="mt-auto text-purple-300 text-xl">{price}</strong>
-      {product.stock===0 ? <span className="btn secondary">Out of stock</span> : <a className="btn secondary" target="_blank" aria-label={"Order "+name+" on WhatsApp"} href={chat+"?text="+encodeURIComponent("Hi Najida Tech, I'm interested in the "+name)}>Order on WhatsApp</a>}
+      {product.soldOut ? <span className="btn secondary">Out of stock</span> : <a className="btn secondary" target="_blank" aria-label={"Order "+name+" on WhatsApp"} href={chat+"?text="+encodeURIComponent("Hi Najida Tech, I'm interested in the "+name)}>Order on WhatsApp</a>}
     </div>
   </article>
 }

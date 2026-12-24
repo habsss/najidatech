@@ -3,12 +3,10 @@ import { chat } from "./data";
 import { Services } from "./services";
 import Product from "./product";
 
-import { connection } from "next/server";
-import { inventory } from "./store";
+import { storefront } from "./storefront";
 
 export default async function Home() {
-  await connection();
-  const items=inventory();
+  const items=await storefront();
   const preferred=[1,3,6,4];
   const featured=[...preferred.flatMap(id=>items.filter(p=>p.id===id)),...items.filter(p=>!preferred.includes(p.id))].slice(0,4);
   return <main>
