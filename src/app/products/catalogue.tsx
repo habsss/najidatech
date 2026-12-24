@@ -1,12 +1,11 @@
 "use client";
 import { useState } from "react";
 import Product from "../product";
-import { products } from "../data";
-
-const categories=["All",...new Set(products.map(p=>p.category))];
+import type { Item } from "../store";
 const amount=(price:string)=>Number(price.slice(3));
 
-export default function Catalogue(){
+export default function Catalogue({products}:{products:Item[]}){
+  const categories=["All",...new Set(products.map(p=>p.category))];
   const [search,setSearch]=useState("");
   const [filter,setFilter]=useState("All");
   const [sort,setSort]=useState("");
@@ -29,7 +28,8 @@ export default function Catalogue(){
     </div>
     <div className="filters">{categories.map(c=><button key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c}</button>)}</div>
     <p role="status" className="text-zinc-400 mb-5">{results.length} {results.length===1?"product":"products"}</p>
-    <div className="catalogue">{results.map((p,index)=><Product key={p.name} product={p} eager={index<4}/>)}</div>
-    {!results.length && <button className="btn secondary" onClick={()=>{setSearch("");setFilter("All")}}>Clear search and filters</button>}
+    <div className="catalogue">{results.map((p,index)=><Product key={p.id} product={p} eager={index<4}/>)}</div>
+    {!products.length && <p>No products available right now.</p>}
+    {products.length>0 && !results.length && <button className="btn secondary" onClick={()=>{setSearch("");setFilter("All")}}>Clear search and filters</button>}
   </>
 }

@@ -1,9 +1,16 @@
-﻿import Link from "next/link";
-import { chat, products } from "./data";
+import Link from "next/link";
+import { chat } from "./data";
 import { Services } from "./services";
 import Product from "./product";
 
-export default function Home() {
+import { connection } from "next/server";
+import { inventory } from "./store";
+
+export default async function Home() {
+  await connection();
+  const items=inventory();
+  const preferred=[1,3,6,4];
+  const featured=[...preferred.flatMap(id=>items.filter(p=>p.id===id)),...items.filter(p=>!preferred.includes(p.id))].slice(0,4);
   return <main>
     <section className="hero">
       <div className="wrap stage">
@@ -38,10 +45,10 @@ export default function Home() {
       <div className="heading"><h2>Our services</h2><Link href="/services">All services →</Link></div>
       <Services/>
     </section>
-    <section className="wrap block-section border-y border-white/10">
+    {featured.length>0 && <section className="wrap block-section border-y border-white/10">
       <div className="heading"><h2>Featured products</h2><Link href="/products">All products →</Link></div>
-      <div className="catalogue">{[0,2,5,3].map(i=><Product key={i} product={products[i]}/>)}</div>
-    </section>
+      <div className="catalogue">{featured.map(p=><Product key={p.id} product={p}/>)}</div>
+    </section>}
     <section className="wrap block-section">
       <p className="label">Local expertise</p>
       <h2 className="title">Why choose Najida Tech?</h2>
