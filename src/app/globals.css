@@ -1,51 +1,142 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root {color-scheme:dark; --line:#ffffff1c; --accent:#d6a4ff}
+html {scroll-padding-top:96px}
+body {background:#060508;color:white;font-family:"Segoe UI",Arial,sans-serif}
+.wrap {width:min(1180px,90%);margin-inline:auto}
+header {background:#08060cef;backdrop-filter:blur(18px);position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+.brand {display:flex;align-items:center;font-weight:900;letter-spacing:-.045em;font-size:21px}
+.brand span,nav [aria-current],nav a:hover,footer a:hover,.heading a {color:var(--accent)}
+nav {gap:clamp(18px,3vw,44px);font-size:15px;color:#dedbe5;font-weight:500}
+button,summary {cursor:pointer}
+:focus-visible {outline:3px solid #dfaaff;outline-offset:3px}
+.btn {display:inline-flex;justify-content:center;align-items:center;border-radius:12px;min-height:50px;padding:12px 22px;font-size:15px;font-weight:600;background:linear-gradient(115deg,#7315cb,#ad19c1);box-shadow:0 6px 32px #9418fc30;border:1px solid #ce85ff66;transition:.2s;text-align:center}
+.secondary {background:#16101f;box-shadow:none;color:#eedbff}
+header .btn {min-height:44px;padding:8px 16px}
+.btn:hover {background:#8120ca;color:white;box-shadow:0 6px 28px #9215ff44}
+.hero {overflow:hidden;background:radial-gradient(ellipse 45% 85% at 74% 53%,#47127780,transparent),linear-gradient(115deg,#060508 35%,#10081c)}
+.stage {display:grid;grid-template-columns:54% 46%;align-items:center;padding-block:clamp(48px,5vw,80px)}
+.label {color:var(--accent);font-size:12px;font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+.hero h1 {font-size:clamp(66px,7.7vw,108px);font-weight:750;letter-spacing:-.063em;line-height:.98;margin:24px 0}
+.hero h1 span {background:linear-gradient(100deg,#b676ff,#dc78fb 85%);background-clip:text;color:transparent}
+.intro {font-size:clamp(17px,1.5vw,20px);color:#c2bdcb;max-width:52ch;line-height:1.55;margin:20px 0 30px}
+.art {position:relative;height:clamp(490px,43vw,620px);isolation:isolate}
+.art:before,.art:after {content:"";position:absolute;inset:0; margin:auto;pointer-events:none;z-index:-1}
+.art:before {width:150%;left:-25%;height:130%;top:-15%;background-image:linear-gradient(#c581ff17 1px,transparent 1px),linear-gradient(90deg,#c581ff17 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,black 25%,transparent 70%)}
+.art:after {width:87%;aspect-ratio:1;height:auto;top:50%;bottom:auto;transform:translateY(-50%);border-radius:50%;border:1px solid #cc91ff77;box-shadow:0 0 0 25px #b363ff08,0 0 0 26px #cf87ff26,0 0 90px #800af54a,inset 0 0 75px #9c25ff40;background:radial-gradient(#8a23ee88,transparent 70%)}
+/* Both poses share a square transparent sheet. Keep the boots aligned. */
+.mascot {
+  position: absolute;
+  height: 100%;
+  aspect-ratio: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 14px 20px #0008);
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.mascot div { position: absolute; inset: 0 }
+.folded, .presenter, .forearm {
+  background: url("/mascot-gestures.png") center / contain no-repeat;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.folded {
+  clip-path: inset(0 58% 0 0);
+  transform: translateX(25%);
+}
+.presenting { opacity: 0; transform: translateX(-25%) }
+/* Overlap the sleeve at the elbow so the wrist can lift with the palm. */
+.presenter {
+  clip-path: polygon(43% 0,100% 0,100% 100%,43% 100%,43% 43%,64% 43%,61% 38%,63% 33%,43% 31%);
+}
+.forearm {
+  clip-path: polygon(43% 31%,63% 32%,65% 37%,64% 41%,43% 42%);
+  transform-origin: 62.7% 37.7%;
+}
+.stats,footer {background:#100d15;border-top:1px solid var(--line);color:#c0bacb}
+.stats {border-bottom:1px solid var(--line);padding:32px 0;text-align:center;font-size:14px}
+.stats strong {display:block;font-size:clamp(22px,2.2vw,32px);color:white;letter-spacing:-.035em}
+.stats .wrap>div+div {border-left:1px solid var(--line)}
+.block-section {padding-block:clamp(48px,6vw,90px)}
+.heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.title,.heading h2 {font-weight:700;font-size:clamp(30px,3.5vw,48px);line-height:1.1;letter-spacing:-.045em}
+.title {margin-top:12px}
+.panel {border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#19151f,#100e14);transition:border-color .2s;min-width:0}
+.panel:hover,.panel:target {border-color:#ac5df6}
+.service {padding:26px;display:flex;flex-direction:column;gap:16px;color:var(--accent)}
+.catalogue {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.product {overflow:hidden;display:flex;flex-direction:column}
+.photo {position:relative;aspect-ratio:1.24;background:white;display:grid;place-items:center}
+.details {padding:20px;display:flex;flex-direction:column;flex:1;gap:12px}
+.details .label {font-size:10px}
+.details h3 {font-size:19px;min-height:2.5em}
+details {font-size:14px;color:#cdc8d6}
+.product .btn {padding:9px;font-size:14px;min-height:44px}
+input,select,.filters button {background:#15121b;border-radius:12px;border:1px solid var(--line);padding:10px 15px;min-height:44px}
+.filters {display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.filters button {border-radius:30px;font-size:14px}
+.filters button:hover,.filters [aria-pressed=true] {border-color:#b75afd;background:#351650}
+@media(max-width:1023px){
+ .catalogue {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero .btn {padding:10px 13px}
+}
+@media(max-width:767px){
+ nav {position:absolute;top:100%;left:0;width:100%;background:#100c17;padding:12px 5%;flex-direction:column;gap:0;box-shadow:0 24px 30px #0008}
+ nav a {padding:13px 0;border-top:1px solid var(--line)}
+ .brand {font-size:16px}
+ .brand img {width:38px}
+ header .btn {font-size:13px;padding:7px 10px}
+ .stage {grid-template-columns:100%;padding:42px 0 20px}
+ .hero {background:radial-gradient(ellipse 85% 40% at 50% 80%,#48157c80,transparent)}
+ .hero h1 {font-size:clamp(50px,15vw,80px);margin:18px 0}
+ .hero .label {font-size:clamp(9px,2.6vw,12px);letter-spacing:.11em}
+ .hero .btn {flex:1 1 135px;font-size:14px;padding:10px 4px}
+ .art {height:300px;width:min(100%,320px);margin:24px auto 0}
+ .stats {font-size:13px}
+ .stats .wrap>div:nth-child(3){border:0}
+ .catalogue {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .details {padding:12px;gap:9px}
+ .details h3 {font-size:16px}
+ .product .btn {font-size:13px;padding:6px}
+ .filters button {padding:8px 12px}
+ .heading a {font-size:14px}
+}
+@media(max-width:359px){
+ .catalogue {grid-template-columns:100%}
+ .brand img {width:30px}
+ .brand {font-size:14px}
+}
+@keyframes unfold {
+  0%, 19%, 85%, 100% { opacity: 1 }
+  22%, 82% { opacity: 0 }
+}
+@keyframes offer {
+  0%, 19%, 85%, 100% { opacity: 0 }
+  22%, 82% { opacity: 1 }
+}
+@keyframes lift-palm {
+  0%, 19%, 85%, 100% { transform: rotate(-24deg) }
+  32% { transform: rotate(3deg) }
+  40%, 73% { transform: rotate(0deg) }
+}
+@keyframes logo-arrive {
+  from { opacity: .65; transform: translateY(4px) scale(.96) }
+  to { opacity: 1; transform: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folded { animation: unfold 4.8s ease-in-out }
+  .presenting { animation: offer 4.8s ease-in-out }
+  .forearm { animation: lift-palm 4.8s ease-in-out }
+  .brand img, .about-logo {
+    animation: logo-arrive .8s ease-out;
+    transition: transform .45s ease, filter .45s ease;
+  }
+  .brand:focus-visible img {
+    transform: scale(1.05);
+  }
+  @media (hover: hover) {
+    .brand:hover img, .about-logo:hover {
+      transform: translateY(-2px) scale(1.035);
+      filter: drop-shadow(0 0 10px #a855f766);
+    }
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-@keyframes floatLogo {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-.float-logo {
-  animation: floatLogo 3s ease-in-out infinite;
-}
-
-.float-button-1 {
-  animation: floatLogo 4s ease-in-out infinite;
-}
-
-.float-button-2 {
-  animation: floatLogo 4s ease-in-out infinite;
-  animation-delay: 1s;
-}
-
-.float-mascot {
-  animation: floatLogo 6s ease-in-out infinite;
-}
+@media(prefers-reduced-motion:reduce){* {transition:none!important}}

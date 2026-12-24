@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+export const metadata = {title:"About"};
+
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-black text-white">
@@ -39,8 +41,8 @@ export default function AboutPage() {
               alt="Najida Tech Logo"
               width={520}
               height={260}
-              priority
-              className="relative w-full max-w-[460px] h-auto object-contain"
+              preload
+              className="about-logo relative w-full max-w-[460px] h-auto object-contain"
             />
           </div>
         </div>
