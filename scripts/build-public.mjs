@@ -88,7 +88,7 @@ for (const file of readdirSync(output, {recursive: true, withFileTypes: true})) 
     throw Error("Private reference in " + file.name);
   }
 }
-// Netlify serves this file as header rules for a manual static deploy.
+// Apply these response headers to the static storefront.
 writeFileSync(join(output, "_headers"), `/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
